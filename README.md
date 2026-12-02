@@ -1,0 +1,67 @@
+# Rutis: daily care (web prototype)
+
+Design-to-code part of the Rutis UX/UI final project (NARXOZ).
+Rutis is a mobile app for home growing: app, soil sensor, starter kit and subscription.
+
+This repository contains the web version of the **daily care** flow, the most frequent scenario in the app:
+
+```
+Home → tap a task → bottom sheet with steps → "Done"
+     → reaction screen (+exp) → "To the next task" → … → "Finish"
+     → Home with the "all tasks done" banner
+```
+
+Design source: Figma file "rutis – ux-ui NARXOZ" (pages iOS and Android, screens "Главная · 01 Сегодня", "Задачи · 01–06").
+
+## Run
+
+No build step and no backend.
+
+- Open `index.html` in a browser, or
+- in VS Code install the *Live Server* extension, right click `index.html` → *Open with Live Server*.
+
+A demo panel on the left (on a phone: top right) switches the language (RU / KZ / EN) and resets the demo.
+
+## Structure
+
+| File | What it does |
+|---|---|
+| `index.html` | Markup of the home screen, the bottom sheet and the reaction screen |
+| `css/tokens.css` | Design tokens exported from Figma variables (colours, spacing, radius, fonts, text styles) |
+| `css/styles.css` | Styles. Every colour, size and radius uses a token from `tokens.css` |
+| `js/i18n.js` | Texts in three languages, same keys as the Figma collection "Localization" |
+| `js/state.js` | App state. Repeats the Figma variables `care/tasksLeft`, `care/xp`, `care/*Done` |
+| `js/mascots.js` | Small illustrations drawn as SVG in code |
+| `js/app.js` | Rendering and events: open sheet, complete task, reaction, language switch |
+| `assets/state.reference.json` | Start values of all prototype variables from Figma |
+
+## How Figma maps to code
+
+| Figma | Code |
+|---|---|
+| Variables collection (colour, spacing, radius, typography) | CSS custom properties in `tokens.css` (`var(--ios-accent-orange)`, `var(--space-16)`) |
+| Text styles (`iOS/Title/XL`, …) | CSS classes with the same names (`.ios-title-xl`), sizes are used through `var(--font-size-…)` |
+| Localization collection, modes RU / KZ / EN | `STRINGS` in `js/i18n.js` and `data-i18n` attributes |
+| Prototype State variables | `state` in `js/state.js` |
+| SET_VARIABLE + CONDITIONAL on the "Done" button | `completeTask()`: changes the counter and exp once, a second tap does nothing |
+| Overlay (bottom sheet) | `openSheet()` / `closeSheet()` |
+| Done state of a task card | class `.task--done` |
+
+## Accessibility
+
+- Buttons are real `<button>` elements, touch targets are at least 48 px.
+- The sheet and the reaction screen are dialogs (`role="dialog"`), focus moves into them and returns back; `Esc` closes the sheet.
+- Text on orange uses dark ink (contrast 6.2:1), orange text on dark would use `#FF9A7D` (7.2:1).
+
+## Limits
+
+- Only the daily care flow is implemented. Other tabs are shown but disabled.
+- Illustrations are simplified vector drawings, not the original Figma artwork.
+- Kazakh strings for daily care are drafts and need a native speaker's check.
+- No backend: weather, plants and tasks are fixed demo data.
+
+## Tools and sources
+
+- Design: Figma (Montserrat from Google Fonts).
+- Code written with the help of an AI assistant (Claude by Anthropic), reviewed and run by the team.
+- Icons and illustrations are drawn for this project.
