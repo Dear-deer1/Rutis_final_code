@@ -32,7 +32,7 @@ function draw(still = false) {
   clearTimeout(timer);
   const el = flowEl();
   el.hidden = false;
-  el.className = `flow flow--${def.bg || 'dark'}`;
+  el.className = `flow flow--${def.bg || 'dark'} ${def.tabs ? 'flow--tabs' : ''}`;
   el.dataset.screen = sid; el.dataset.arg = arg || '';
   el.style.backgroundImage = '';
   el.innerHTML = `<div class="fs ${def.top ? 'fs--top' : ''} ${still ? 'fs--still' : ''}">${def.html}</div>`;

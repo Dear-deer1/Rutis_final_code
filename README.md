@@ -84,3 +84,8 @@ Demo panel: the checkbox "Next scan / payment fails" makes the next QR scan, sen
 Illustrations: `assets/illustrations` (PNG/SVG) and `assets/photos` (JPG), named like the frames on the Figma pages "Export · web assets" and "Export · web assets 2".
 
 Not in the demo (a short message appears): community, calendar, notification and privacy settings, achievements, subscription offer, harvest, inventory, filters in the shop.
+
+
+## Дополнительные экраны
+
+Урожай (трекер, сбор, результат, таймлапс, шеринг), Сообщество, Календарь и погода, Настройки (язык, уведомления, приватность, аккаунт), Достижения, Подписка, Инвентарь — `js/flow-more.js`. Точки входа: Главная (карточки, «Инвентарь»), Профиль (плитки, строка «Сообщество», фото, уровень).

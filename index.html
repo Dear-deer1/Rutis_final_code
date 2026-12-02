@@ -45,7 +45,7 @@
             <div class="profile__city" data-i18n="common.city">Москва</div>
           </div>
         </div>
-        <button class="pill-btn" type="button" data-demo>
+        <button class="pill-btn" type="button" data-open="inventory">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v4H3z"/><path d="M5 8v12h14V8"/><path d="M10 12h4"/></svg>
           <span data-i18n="home.inventory">Инвентарь</span>
         </button>
@@ -66,12 +66,12 @@
       </section>
 
       <section class="stats">
-        <article class="stat">
+        <article class="stat" data-open="cal">
           <img class="card-art" src="assets/illustrations/home-card-needs-care-watering-can.svg" alt="">
           <p class="stat__num">6</p>
           <p class="stat__text" data-i18n="home.needCare">растениям нужен уход</p>
         </article>
-        <article class="stat">
+        <article class="stat" data-open="harvest">
           <img class="card-art" src="assets/illustrations/home-card-harvest-countdown.svg" alt="">
           <p class="stat__num" data-i18n="home.fiveDays">5 дней</p>
           <p class="stat__text" data-i18n="home.untilHarvest">до ближайшего урожая</p>
@@ -159,18 +159,18 @@
     <main class="screen" id="screen-profile" data-screen="profile" hidden>
       <header class="screen__head"><h1 class="screen__title" data-i18n="common.profile">Профиль</h1></header>
       <div class="me">
-        <div class="me__photo">
+        <div class="me__photo" data-open="account" role="button" tabindex="0">
           <img src="assets/illustrations/avatar-alena-photo.png" alt="">
           <span class="badge-pro badge-pro--big">PRO</span>
         </div>
         <p class="me__name" data-i18n="home.alena">Алёна</p>
-        <div class="me__meta"><span data-i18n="common.city">Москва</span><span data-i18n="profile.level">3 уровень</span></div>
+        <div class="me__meta"><span data-i18n="common.city">Москва</span><span data-i18n="profile.level" data-open="achv" role="button" tabindex="0">3 уровень</span></div>
       </div>
       <div class="tiles">
         <button class="tile" type="button" data-orders><span data-i18n="profile.orders">Заказы</span><img src="assets/illustrations/profile-tile-orders.png" alt=""></button>
-        <button class="tile" type="button" data-demo><span data-i18n="profile.settings">Настройки</span><img src="assets/illustrations/profile-tile-settings.png" alt=""></button>
-        <button class="tile" type="button" data-demo><span data-i18n="profile.subscription">Подписка</span><img src="assets/illustrations/profile-tile-subscription.svg" alt=""></button>
-        <button class="tile" type="button" data-demo><span data-i18n="profile.notifications">Уведомления</span><img src="assets/illustrations/profile-tile-notifications.svg" alt=""></button>
+        <button class="tile" type="button" data-open="settings"><span data-i18n="profile.settings">Настройки</span><img src="assets/illustrations/profile-tile-settings.png" alt=""></button>
+        <button class="tile" type="button" data-open="sub"><span data-i18n="profile.subscription">Подписка</span><img src="assets/illustrations/profile-tile-subscription.svg" alt=""></button>
+        <button class="tile" type="button" data-open="notif"><span data-i18n="profile.notifications">Уведомления</span><img src="assets/illustrations/profile-tile-notifications.svg" alt=""></button>
       </div>
       <ul class="list-rows">
         <li><button class="list-row" type="button" data-sensor-row>
@@ -178,7 +178,7 @@
           <span class="list-row__text"><b data-i18n="profile.sensor">Датчик</b><small data-i18n="profile.sensorText">Влажность, свет, температура</small></span>
           <svg class="list-row__chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
         </button></li>
-        <li><button class="list-row" type="button" data-demo>
+        <li><button class="list-row" type="button" data-open="community">
           <span class="list-row__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="var(--ios-accent-orange)" aria-hidden="true"><circle cx="8.500" cy="8" r="3.500"/><circle cx="16.500" cy="9" r="3"/><path d="M2 20c0-4 3-6.500 6.500-6.500S15 16 15 20zM15.500 14c3 0 6.500 1.700 6.500 6h-5.500c0-2.200-.4-4.300-1-6z"/></svg></span>
           <span class="list-row__text"><b data-i18n="common.community">Сообщество</b><small data-i18n="profile.communityText">Лента, челленджи, друзья</small></span>
           <svg class="list-row__chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
@@ -236,6 +236,7 @@
   <script src="js/flow-order.js"></script>
   <script src="js/flow-onboarding.js"></script>
   <script src="js/flow-plant-page.js"></script>
+  <script src="js/flow-more.js"></script>
   <script src="js/boot.js"></script>
 </body>
 </html>

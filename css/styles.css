@@ -158,7 +158,7 @@ b { font-weight: 600; }
 
 /* ---------- Tab bar ---------- */
 .tabbar {
-  position: absolute; left: 25px; right: 25px; bottom: 36px;
+  position: absolute; z-index: 9; left: 25px; right: 25px; bottom: 36px;
   display: flex; justify-content: space-between; padding: var(--space-4);
   border-radius: var(--radius-296); background: var(--ios-ink);
   box-shadow: var(--shadow-ios-floating-bar);

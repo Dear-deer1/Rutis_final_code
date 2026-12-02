@@ -150,6 +150,7 @@ const STRINGS = {
   'toast.planted': ['Растение добавлено в огород', 'Өсімдік бақшаға қосылды', 'Plant added to your garden'],
   'toast.welcome': ['С возвращением!', 'Қайта оралуыңызбен!', 'Welcome back!'],
   'toast.taskAdded': ['Задача добавлена, +10 exp', 'Тапсырма қосылды, +10 exp', 'Task added, +10 exp'],
+  'toast.copied': ['Ссылка скопирована', 'Сілтеме көшірілді', 'Link copied'],
   'toast.demo': ['Этот раздел не входит в демо', 'Бұл бөлім демоға кірмейді', 'This part is not in the demo'],
 };
 

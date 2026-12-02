@@ -268,6 +268,7 @@ $('#reset-demo').addEventListener('click', () => {
 const renderers = [];
 
 function showTab(name) {
+  if (typeof flow !== 'undefined' && flow.isOpen()) flow.close();
   state.tab = name;
   saveState();
   document.querySelectorAll('[data-screen]').forEach((screen) => {
