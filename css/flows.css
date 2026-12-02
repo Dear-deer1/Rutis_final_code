@@ -171,7 +171,7 @@
 .f-title--lg { font-size: 30px; line-height: 36px; margin-top: 6px; }
 .f-title--md { font-size: 20px; line-height: 26px; }
 .f-hint { font-size: 11px; color: var(--neutral-649); margin-top: 8px; }
-.onb-lang__art { width: 320px; margin-top: -90px; }
+.onb-lang__art { align-self: flex-start; width: 340px; margin: -90px 0 0 calc(var(--space-16) * -1); }
 .lang-rows { display: flex; flex-direction: column; gap: 8px; width: 100%; margin-top: 22px; }
 .lang-row { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 14px 16px; border-radius: 16px; background: var(--ios-surface-card); text-align: left; }
 .lang-row b { display: block; font-size: 17px; }
