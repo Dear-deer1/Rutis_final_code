@@ -263,3 +263,9 @@ b { font-weight: 600; }
 @media (prefers-reduced-motion: reduce) {
   .sheet, .reaction { transition: none; }
 }
+.demo-link { display: block; margin-top: 12px; color: var(--ios-accent-orange); }
+@media (max-width: 720px) {
+  .demo-link { display: none; }
+  .demo__check, #demo-onb { display: none; }
+  .demo { max-width: 60%; flex-wrap: wrap; }
+}
