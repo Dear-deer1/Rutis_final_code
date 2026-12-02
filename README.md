@@ -27,6 +27,7 @@ A demo panel on the left (on a phone: top right) switches the language (RU / KZ 
 | File | What it does |
 |---|---|
 | `index.html` | Markup of the home screen, the bottom sheet and the reaction screen |
+| `css/reset.css` | Minimal reset of browser defaults, loaded first |
 | `css/tokens.css` | Design tokens exported from Figma variables (colours, spacing, radius, fonts, text styles) |
 | `css/styles.css` | Styles. Every colour, size and radius uses a token from `tokens.css` |
 | `js/i18n.js` | Texts in three languages, same keys as the Figma collection "Localization" |

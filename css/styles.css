@@ -3,8 +3,6 @@
  * Colours, spacing, radii and fonts come from tokens.css (exported from Figma).
  */
 
-*, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   min-height: 100vh;
@@ -17,10 +15,6 @@ body {
   color: var(--ios-text-primary);
   font-family: var(--font-family-brand);
 }
-button { font: inherit; color: inherit; cursor: pointer; }
-button:disabled { cursor: default; }
-ul, ol { list-style: none; margin: 0; padding: 0; }
-p, h1, h2 { margin: 0; }
 b { font-weight: 600; }
 
 :focus-visible { outline: 3px solid var(--ios-yellow); outline-offset: 2px; }
