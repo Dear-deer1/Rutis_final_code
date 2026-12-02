@@ -65,6 +65,13 @@ const TASK_VIEW = {
   },
 };
 
+// Animated illustration of every reaction screen (two poses, see assets.js)
+const REACTION_ART = {
+  transplant: poseArt('reaction-repot-big-pot', 'svg', 'pose--pot'),
+  water: poseArt('reaction-water-plants', 'png', 'pose--water'),
+  prune: poseArt('reaction-prune-lemon', 'png', 'pose--prune'),
+};
+
 /* ---------- Texts ---------- */
 
 function applyTexts() {
@@ -90,7 +97,7 @@ function renderHome() {
     return `
       <li>
         <button class="task${done ? ' task--done' : ''}" type="button" data-task="${id}" ${done ? 'disabled' : ''}>
-          <span class="task__icon">${taskIcon(view.icon)}${view.late ? '<span class="task__alert" aria-hidden="true">!</span>' : ''}</span>
+          <span class="task__icon">${art('task-icon-' + view.icon + '.svg')}${view.late ? '<span class="task__alert" aria-hidden="true">!</span>' : ''}</span>
           <span class="task__body">
             <span class="task__title">
               ${tx(view.title)}
@@ -119,7 +126,7 @@ function sheetListHtml(view) {
   if (!view.list) return '';
   const rows = view.list.map((row) => `
     <li class="row">
-      <span class="row__avatar">${plantAvatar(AVATAR_COLORS[row.avatar])}</span>
+      <span class="row__avatar">${plantAvatar(PLANT_BY_ID[row.avatar])}</span>
       <span class="row__body">
         <span class="row__title">${tx(view.title)}${row.ml ? `<span class="chip-ml">${row.ml} ${unitMl()}</span>` : ''}</span>
         <span class="row__sub">${tx(row.name)}</span>
@@ -135,14 +142,14 @@ function renderSheet(id) {
   els.sheet.innerHTML = `
     <div class="grabber" aria-hidden="true"></div>
     <header class="sheet__head">
-      <span class="sheet__icon">${taskIcon(view.icon)}</span>
+      <span class="sheet__icon">${art('task-icon-' + view.icon + '.svg')}</span>
       <div>
         <h2 class="sheet__title" id="sheet-title">
           ${tx(view.title)}
           ${view.late ? `<span class="chip-late">${tx('common.yesterday')}</span>` : ''}
           ${view.amount ? `<span class="chip-ml">${view.amount} ${unitMl()}</span>` : ''}
         </h2>
-        <p class="sheet__sub"><span class="mini-avatar">${plantAvatar(AVATAR_COLORS.tolik)}</span>${tx(view.sheetSubtitle || view.subtitle)}</p>
+        <p class="sheet__sub"><span class="mini-avatar">${plantAvatar(PLANT_BY_ID.tolik)}</span>${tx(view.sheetSubtitle || view.subtitle)}</p>
       </div>
     </header>
     <ol class="steps">${stepsHtml(view.steps)}</ol>
@@ -179,7 +186,7 @@ function renderReaction(id) {
     : `<p class="reaction__sub">${tx('care.tasksLeft')} <b>${state.tasksLeft}</b></p>`;
   els.reaction.innerHTML = `
     <div class="grabber" aria-hidden="true"></div>
-    <div class="reaction__art">${tomatoSvg()}</div>
+    <div class="reaction__art">${REACTION_ART[id]}</div>
     <p class="reaction__chip">${tx(TASKS[id].reaction)}</p>
     <h2 class="reaction__title" id="reaction-title">${tx('react.done')}</h2>
     ${left}
@@ -255,12 +262,49 @@ $('#reset-demo').addEventListener('click', () => {
   refresh();
 });
 
+/* ---------- Tabs ---------- */
+
+// Other screens (garden, shop, profile) register their draw function here
+const renderers = [];
+
+function showTab(name) {
+  state.tab = name;
+  saveState();
+  document.querySelectorAll('[data-screen]').forEach((screen) => {
+    screen.hidden = screen.dataset.screen !== name;
+  });
+  document.querySelectorAll('#tabbar [data-tab]').forEach((btn) => {
+    const active = btn.dataset.tab === name;
+    btn.classList.toggle('tab--active', active);
+    if (active) btn.setAttribute('aria-current', 'page'); else btn.removeAttribute('aria-current');
+  });
+}
+
+$('#tabbar').addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-tab]');
+  if (btn) showTab(btn.dataset.tab);
+});
+
+/* ---------- Message for screens that are not in the demo ---------- */
+
+let toastTimer = null;
+function showToast(key) {
+  const box = $('#toast');
+  box.textContent = tx(key);
+  box.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { box.hidden = true; }, 2200);
+}
+
+document.addEventListener('click', (e) => {
+  if (e.target.closest('[data-demo]')) showToast('toast.demo');
+});
+
 /** Redraws everything that depends on the language or the state. */
 function refresh() {
   applyTexts();
   renderHome();
+  renderers.forEach((draw) => draw());
   if (openSheetId) renderSheet(openSheetId);
   if (openReactionId) renderReaction(openReactionId);
 }
-
-refresh();

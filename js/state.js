@@ -19,7 +19,7 @@ const TASKS = {
 };
 const TASK_ORDER = ['transplant', 'water', 'prune'];
 
-const STORAGE_KEY = 'rutis-state-v1';
+const STORAGE_KEY = 'rutis-state-v2';
 
 function initialState() {
   return {
@@ -27,13 +27,18 @@ function initialState() {
     tasksLeft: TASK_ORDER.length,
     xp: 0,
     done: { transplant: false, water: false, prune: false },
+    tab: 'home',               // current tab: home | garden | shop | profile
+    gardenFilter: 'all',       // all | care
+    gardenView: 'grid',        // grid | list
+    shopCat: 'all',            // all | veg | fruit | herb | kit
+    cart: {},                  // product id -> quantity
   };
 }
 
 const state = (() => {
   try {
     const saved = JSON.parse(sessionStorage.getItem(STORAGE_KEY));
-    if (saved && saved.done) return saved;
+    if (saved && saved.done) return Object.assign(initialState(), saved);
   } catch (e) { /* storage may be blocked: use the start values */ }
   return initialState();
 })();

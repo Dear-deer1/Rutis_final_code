@@ -4,19 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#272727">
-  <title>Rutis: daily care</title>
+  <title>Rutis</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/reset.css">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/screens.css">
 </head>
 <body>
 
   <!-- Demo panel: not part of the app, helps to show the prototype -->
   <aside class="demo" aria-label="Demo controls">
-    <h1 class="demo__title">Rutis · daily care</h1>
+    <h1 class="demo__title">Rutis · iOS</h1>
     <div class="demo__row" role="group" aria-label="Language">
       <button class="demo__btn" data-lang="ru">RU</button>
       <button class="demo__btn" data-lang="kz">KZ</button>
@@ -28,11 +29,11 @@
   <!-- The phone frame (402 x 874, like the iOS artboard in Figma) -->
   <div class="phone" id="phone">
 
-    <!-- HOME screen -->
-    <main class="home" id="home">
+    <!-- ========== HOME ========== -->
+    <main class="screen home" id="screen-home" data-screen="home">
       <header class="home__top">
         <div class="profile">
-          <div class="profile__avatar" aria-hidden="true">А</div>
+          <img class="profile__avatar" src="assets/illustrations/avatar-alena-photo.png" alt="">
           <div>
             <div class="profile__name">
               <span data-i18n="home.alena">Алёна</span>
@@ -41,7 +42,7 @@
             <div class="profile__city" data-i18n="common.city">Москва</div>
           </div>
         </div>
-        <button class="pill-btn" type="button">
+        <button class="pill-btn" type="button" data-demo>
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v4H3z"/><path d="M5 8v12h14V8"/><path d="M10 12h4"/></svg>
           <span data-i18n="home.inventory">Инвентарь</span>
         </button>
@@ -63,31 +64,22 @@
 
       <section class="stats">
         <article class="stat">
+          <img class="card-art" src="assets/illustrations/home-card-needs-care-watering-can.svg" alt="">
           <p class="stat__num">6</p>
           <p class="stat__text" data-i18n="home.needCare">растениям нужен уход</p>
-          <svg class="stat__art" viewBox="0 0 120 80" aria-hidden="true">
-            <path d="M118 6 70 52l20 22 30-30z" fill="var(--ios-accent-orange)"/>
-            <ellipse cx="44" cy="62" rx="26" ry="14" fill="var(--ios-green)"/>
-          </svg>
         </article>
         <article class="stat">
+          <img class="card-art" src="assets/illustrations/home-card-harvest-countdown.svg" alt="">
           <p class="stat__num" data-i18n="home.fiveDays">5 дней</p>
           <p class="stat__text" data-i18n="home.untilHarvest">до ближайшего урожая</p>
-          <svg class="stat__art" viewBox="0 0 120 80" aria-hidden="true">
-            <path d="M60 78V20l16 4-6 54z" fill="var(--ios-green)"/>
-            <path d="M40 54l20-8-4 22z" fill="var(--ios-accent-orange)"/>
-          </svg>
         </article>
       </section>
 
-      <button class="diag" type="button">
+      <button class="diag" type="button" data-demo>
+        <img class="card-art" src="assets/illustrations/home-card-diagnostics-leaf.svg" alt="">
         <span class="diag__title" data-i18n="home.diagTitle">Диагностика</span>
         <span class="diag__text" data-i18n="home.diagText">Проверь состояние растения…</span>
         <span class="diag__tag" data-i18n="home.aiScanner">ИИ-сканер</span>
-        <svg class="diag__art" viewBox="0 0 140 110" aria-hidden="true">
-          <path d="M20 110C20 60 70 30 140 40v70z" fill="var(--ios-green)"/>
-          <path d="M60 110c0-30 30-50 80-52v52z" fill="var(--green-335)" opacity=".6"/>
-        </svg>
       </button>
 
       <section class="tasks" aria-labelledby="tasks-title">
@@ -106,21 +98,106 @@
       </section>
     </main>
 
-    <!-- Tab bar (as in the app: Home, Garden, Shop, Profile). Only Home is active in this demo -->
-    <nav class="tabbar" aria-label="Main">
-      <button class="tab tab--active" type="button" aria-current="page">
+    <!-- ========== GARDEN ========== -->
+    <main class="screen" id="screen-garden" data-screen="garden" hidden>
+      <header class="screen__head">
+        <h1 class="screen__title"><span data-i18n="common.garden">Огород</span> <span class="count-badge" id="garden-count">6</span></h1>
+      </header>
+      <div class="toolbar">
+        <div class="chips" role="group" aria-label="Filter" id="garden-filters">
+          <button class="chip" type="button" data-filter="all" data-i18n="garden.all">все</button>
+          <button class="chip" type="button" data-filter="care" data-i18n="garden.needsCare">нужен уход</button>
+        </div>
+        <div class="view-toggle" role="group" aria-label="View" id="garden-view">
+          <button type="button" data-view="grid" aria-label="Grid">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+          </button>
+          <button type="button" data-view="list" aria-label="List">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" aria-hidden="true"><path d="M5 9h14M5 15h14"/></svg>
+          </button>
+        </div>
+      </div>
+      <ul class="plant-grid" id="plant-grid"></ul>
+      <button class="btn-primary add-plant" type="button" id="add-plant">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        <span data-i18n="garden.add">Добавить растение</span>
+      </button>
+    </main>
+
+    <!-- ========== SHOP ========== -->
+    <main class="screen" id="screen-shop" data-screen="shop" hidden>
+      <header class="screen__head screen__head--row">
+        <h1 class="screen__title" data-i18n="common.shop">Магазин</h1>
+        <button class="round-btn" type="button" id="open-cart" aria-label="Cart">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.500l2.200 11h10.300l2-8H7"/><circle cx="9.500" cy="19.500" r="1.500"/><circle cx="17" cy="19.500" r="1.500"/></svg>
+          <span class="round-btn__badge" id="cart-badge" hidden>0</span>
+        </button>
+      </header>
+      <div class="chips chips--scroll" role="group" aria-label="Categories" id="shop-filters">
+        <button class="chip chip--icon" type="button" data-demo aria-label="Filters">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>
+        </button>
+        <button class="chip" type="button" data-cat="veg" data-i18n="shop.vegetables">Овощи</button>
+        <button class="chip" type="button" data-cat="fruit" data-i18n="shop.fruits">Фрукты</button>
+        <button class="chip" type="button" data-cat="herb" data-i18n="shop.herbs">Зелень</button>
+        <button class="chip" type="button" data-cat="kit" data-i18n="shop.kits">Наборы</button>
+      </div>
+      <div class="shop-scroll">
+        <section class="banner-card">
+          <h2 data-i18n="shop.whatToPlant">Что лучше посадить</h2>
+          <p data-i18n="shop.pickedForYou">Подобрали…</p>
+          <img src="assets/illustrations/shop-banner-tomato.png" alt="">
+        </section>
+        <ul class="product-grid" id="product-grid"></ul>
+      </div>
+    </main>
+
+    <!-- ========== PROFILE ========== -->
+    <main class="screen" id="screen-profile" data-screen="profile" hidden>
+      <header class="screen__head"><h1 class="screen__title" data-i18n="common.profile">Профиль</h1></header>
+      <div class="me">
+        <div class="me__photo">
+          <img src="assets/illustrations/avatar-alena-photo.png" alt="">
+          <span class="badge-pro badge-pro--big">PRO</span>
+        </div>
+        <p class="me__name" data-i18n="home.alena">Алёна</p>
+        <div class="me__meta"><span data-i18n="common.city">Москва</span><span data-i18n="profile.level">3 уровень</span></div>
+      </div>
+      <div class="tiles">
+        <button class="tile" type="button" data-demo><span data-i18n="profile.orders">Заказы</span><img src="assets/illustrations/profile-tile-orders.png" alt=""></button>
+        <button class="tile" type="button" data-demo><span data-i18n="profile.settings">Настройки</span><img src="assets/illustrations/profile-tile-settings.png" alt=""></button>
+        <button class="tile" type="button" data-demo><span data-i18n="profile.subscription">Подписка</span><img src="assets/illustrations/profile-tile-subscription.svg" alt=""></button>
+        <button class="tile" type="button" data-demo><span data-i18n="profile.notifications">Уведомления</span><img src="assets/illustrations/profile-tile-notifications.svg" alt=""></button>
+      </div>
+      <ul class="list-rows">
+        <li><button class="list-row" type="button" data-demo>
+          <span class="list-row__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--ios-accent-orange)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M7.500 7.500a6.400 6.400 0 0 0 0 9M16.500 7.500a6.400 6.400 0 0 1 0 9M4.500 4.500a10.600 10.600 0 0 0 0 15M19.500 4.500a10.600 10.600 0 0 1 0 15"/></svg></span>
+          <span class="list-row__text"><b data-i18n="profile.sensor">Датчик</b><small data-i18n="profile.sensorText">Влажность, свет, температура</small></span>
+          <svg class="list-row__chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+        </button></li>
+        <li><button class="list-row" type="button" data-demo>
+          <span class="list-row__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="var(--ios-accent-orange)" aria-hidden="true"><circle cx="8.500" cy="8" r="3.500"/><circle cx="16.500" cy="9" r="3"/><path d="M2 20c0-4 3-6.500 6.500-6.500S15 16 15 20zM15.500 14c3 0 6.500 1.700 6.500 6h-5.500c0-2.200-.4-4.300-1-6z"/></svg></span>
+          <span class="list-row__text"><b data-i18n="common.community">Сообщество</b><small data-i18n="profile.communityText">Лента, челленджи, друзья</small></span>
+          <svg class="list-row__chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+        </button></li>
+      </ul>
+    </main>
+
+    <!-- Tab bar -->
+    <nav class="tabbar" aria-label="Main" id="tabbar">
+      <button class="tab" type="button" data-tab="home">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 2 12h3v9h5v-6h4v6h5v-9h3z"/></svg>
         <span data-i18n="common.home">Главная</span>
       </button>
-      <button class="tab" type="button" disabled>
+      <button class="tab" type="button" data-tab="garden">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 4h4v4H4zM10 4h4v4h-4zM16 4h4v4h-4zM4 10h4v4H4zM10 10h4v4h-4zM16 10h4v4h-4zM4 16h4v4H4zM10 16h4v4h-4zM16 16h4v4h-4z"/></svg>
         <span data-i18n="common.garden">Огород</span>
       </button>
-      <button class="tab" type="button" disabled>
+      <button class="tab" type="button" data-tab="shop">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3h16l2 6c0 1.700-1.300 3-3 3-1 0-1.800-.4-2.300-1.100A3 3 0 0 1 12 12a3 3 0 0 1-2.700-1.100A3 3 0 0 1 7 12c-1.700 0-3-1.300-3-3zM5 14h14v7H5z"/></svg>
         <span data-i18n="common.shop">Магазин</span>
       </button>
-      <button class="tab" type="button" disabled>
+      <button class="tab" type="button" data-tab="profile">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="7" r="4.500"/><path d="M3 21c0-5 4-8 9-8s9 3 9 8z"/></svg>
         <span data-i18n="common.profile">Профиль</span>
       </button>
@@ -130,13 +207,24 @@
     <div class="scrim" id="scrim" hidden></div>
     <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden></section>
 
+    <!-- Cart screen -->
+    <section class="cart" id="cart" role="dialog" aria-modal="true" aria-labelledby="cart-title" hidden></section>
+
     <!-- Reaction screen after a task is done -->
     <section class="reaction" id="reaction" role="dialog" aria-modal="true" aria-labelledby="reaction-title" hidden></section>
+
+    <!-- Short message for parts of the app that are not in the demo -->
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
   </div>
 
   <script src="js/i18n.js"></script>
-  <script src="js/mascots.js"></script>
+  <script src="js/assets.js"></script>
   <script src="js/state.js"></script>
+  <script src="js/data.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/garden.js"></script>
+  <script src="js/shop.js"></script>
+  <script src="js/profile.js"></script>
+  <script src="js/boot.js"></script>
 </body>
 </html>

@@ -1,0 +1,178 @@
+/*
+ * Garden, Shop, Profile, Cart and the shared small parts
+ * (chips, plant avatar, animated illustration, toast).
+ */
+
+/* ---------- Small parts ---------- */
+.plant-avatar { position: relative; display: block; width: 100%; height: 100%; border-radius: 50%; background: #fff; overflow: hidden; }
+.plant-avatar__img { position: absolute; left: 50%; bottom: -4%; width: 125%; height: auto; max-width: none; transform: translateX(-50%); }
+.mini-avatar .plant-avatar { background: #fff; }
+
+/* Animated illustration: pose-b fades in and out over pose-a (Figma: Smart Animate, 0.3 s ease-out) */
+.pose { position: relative; width: 100%; }
+.pose img { width: 100%; height: auto; }
+.pose__b { position: absolute; inset: 0; animation: pose-swap .8s ease-out infinite; }
+@keyframes pose-swap {
+  0%, 12.500% { opacity: 0; }
+  50%, 62.500% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.pose--pot { max-width: 324px; margin: 0 auto; }
+.pose--water, .pose--prune { max-width: 352px; margin: 0 auto; }
+
+.chip {
+  height: 32px; padding: 0 var(--space-16); border-radius: var(--radius-pill);
+  background: var(--ios-ink); color: var(--ios-text-primary);
+  font-size: var(--font-size-16); font-weight: 500; white-space: nowrap;
+  transition: background-color .15s ease-out, color .15s ease-out;
+}
+.chip[aria-pressed="true"] { background: var(--ios-light-blue); color: var(--ios-ink); }
+.chip--icon { width: 48px; padding: 0; display: grid; place-items: center; }
+.chips { display: flex; gap: var(--space-8); }
+.chips--scroll { height: 52px; align-items: center; overflow-x: auto; scrollbar-width: none; margin: 0 calc(var(--space-16) * -1); padding: 0 var(--space-16); }
+.chips--scroll::-webkit-scrollbar { display: none; }
+.chips--scroll .chip { height: 48px; flex: none; }
+
+.screen__head { padding-top: var(--space-8); }
+.screen__head--row { display: flex; align-items: center; justify-content: space-between; }
+.screen__title { display: flex; align-items: center; gap: var(--space-8); font-size: var(--font-size-32); line-height: var(--font-line-height-38); font-weight: 600; }
+.count-badge { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: var(--radius-20); background: var(--ios-surface-card); font-size: var(--font-size-16); }
+
+.round-btn {
+  position: relative; display: grid; place-items: center; flex: none; width: 48px; height: 48px;
+  border-radius: 50%; background: var(--ios-light-blue); color: var(--ios-ink);
+}
+.round-btn--dark { background: var(--ios-ink); color: var(--ios-text-primary); }
+.round-btn__badge {
+  position: absolute; right: -4px; top: -4px; min-width: 20px; height: 20px; padding: 0 var(--space-4);
+  border-radius: var(--radius-pill); background: var(--ios-accent-orange); color: var(--ios-ink);
+  display: grid; place-items: center; font-size: var(--font-size-12); font-weight: 600;
+}
+.round-btn__badge[hidden] { display: none; }
+
+.toast {
+  position: absolute; left: var(--space-24); right: var(--space-24); bottom: 120px; z-index: 60;
+  padding: var(--space-12) var(--space-16); border-radius: var(--radius-20);
+  background: var(--ios-light-blue); color: var(--ios-ink); text-align: center;
+  font-size: var(--font-size-14); font-weight: 600;
+}
+.toast[hidden] { display: none; }
+
+/* ---------- Garden ---------- */
+.toolbar { display: flex; align-items: center; justify-content: space-between; margin-top: var(--space-12); }
+.view-toggle { display: flex; padding: 2px; border-radius: var(--radius-pill); background: var(--ios-ink); }
+.view-toggle button { display: grid; place-items: center; width: 44px; height: 32px; border-radius: var(--radius-pill); color: var(--ios-text-primary); }
+.view-toggle button[aria-pressed="true"] { background: var(--ios-light-blue); color: var(--ios-ink); }
+
+.plant-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-8); margin-top: var(--space-16); }
+.plant-grid--list { grid-template-columns: 1fr; }
+.plant-card {
+  position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; width: 100%; aspect-ratio: 1; overflow: hidden; text-align: left;
+  padding: var(--space-16); border-radius: var(--radius-20); background: var(--ios-surface-card);
+}
+.plant-grid--list .plant-card { aspect-ratio: 370 / 181; }
+.plant-card__name { position: relative; display: block; font-size: var(--font-size-20); line-height: var(--font-line-height-24); font-weight: 600; }
+.plant-card__species { position: relative; display: block; margin-top: var(--space-4); max-width: 70%; font-size: var(--font-size-16); line-height: var(--font-line-height-20); }
+.plant-card__art { position: absolute; right: var(--x, -20px); bottom: var(--y, -30px); width: var(--w, 150px); max-width: none; height: auto; pointer-events: none; }
+.plant-card__alert {
+  position: absolute; top: var(--space-16); right: var(--space-16); width: 24px; height: 24px; border-radius: 50%;
+  background: var(--ios-accent-orange); color: var(--ios-ink); display: grid; place-items: center; font-weight: 600;
+}
+.plant-card__tasks {
+  position: absolute; left: var(--space-16); bottom: var(--space-16); display: inline-flex; align-items: center; gap: var(--space-4);
+  height: 28px; padding: 0 var(--space-10); border-radius: var(--radius-pill); background: var(--neutral-145);
+  font-size: var(--font-size-14); font-weight: 500;
+}
+.plant-card__tasks .dot { width: 8px; height: 8px; border-radius: 50%; background: #fff; }
+.mini-task { position: relative; display: block; width: 24px; height: 24px; margin-left: 2px; border-radius: 50%; background: var(--ios-light-blue); overflow: hidden; }
+.mini-task img { position: absolute; left: -4px; top: -2px; width: 34px; height: auto; max-width: none; }
+
+.add-plant { flex: none; display: flex; align-items: center; justify-content: center; gap: var(--space-12); margin-top: var(--space-8); }
+/* The garden screen: header and button stay, the plants scroll between them */
+#screen-garden { display: flex; flex-direction: column; overflow: hidden; padding-bottom: 112px; }
+#screen-garden[hidden] { display: none; }
+#screen-garden .plant-grid { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; align-content: start; }
+#screen-garden .plant-grid::-webkit-scrollbar { display: none; }
+.plant-grid--list .plant-card__art { width: calc(var(--w, 150px) * 1.25); }
+
+/* Per-plant picture position (the exported pictures are cropped by the card, as in Figma) */
+.plant-card--konstantin { --w: 160px; --x: -28px; --y: -36px; }
+.plant-card--tolik      { --w: 145px; --x: -22px; --y: -10px; }
+.plant-card--amigo      { --w: 150px; --x: -20px; --y: -24px; }
+.plant-card--murzik     { --w: 130px; --x: -20px; --y: -24px; }
+.plant-card--vasya      { --w: 120px; --x: -10px; --y: -30px; }
+.plant-card--vovchik    { --w: 120px; --x: -10px; --y: -30px; }
+
+/* ---------- Shop ---------- */
+.shop-scroll { margin-top: var(--space-4); }
+.banner-card { position: relative; overflow: hidden; min-height: 140px; padding: var(--space-16); border-radius: var(--radius-20); background: var(--ios-surface-card); }
+.banner-card h2 { font-size: var(--font-size-20); line-height: var(--font-line-height-24); font-weight: 600; }
+.banner-card p { max-width: 220px; margin-top: var(--space-8); font-size: var(--font-size-16); line-height: var(--font-line-height-20); }
+.banner-card img { position: absolute; right: -4px; top: 0; width: 116px; height: auto; }
+
+.product-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-8); margin-top: var(--space-8); }
+.product { display: flex; flex-direction: column; gap: var(--space-8); padding: var(--space-8); border-radius: var(--radius-20); background: var(--ios-surface-card); }
+.product__img { width: 100%; aspect-ratio: 1; border-radius: var(--radius-16); object-fit: cover; }
+.product__name { padding: 0 var(--space-4); font-size: var(--font-size-20); line-height: var(--font-line-height-24); font-weight: 600; }
+.product__info { display: flex; flex-wrap: nowrap; gap: var(--space-4); padding: 0; min-height: 24px; }
+.p-chip { display: inline-flex; align-items: center; gap: var(--space-4); height: 24px; padding: 0 6px; white-space: nowrap; border-radius: var(--radius-pill); background: var(--neutral-145); font-size: var(--font-size-12); font-weight: 500; }
+.p-sub { font-size: var(--font-size-14); color: var(--neutral-851); }
+.lvl { width: 8px; height: 8px; border-radius: 50%; background: var(--ios-progress-track); outline: 1px solid var(--neutral-425); outline-offset: -1px; }
+.lvl--1.is-on { background: var(--ios-green); outline: 0; }
+.lvl--2.is-on { background: var(--ios-yellow); outline: 0; }
+.lvl--3.is-on { background: var(--ios-accent-orange); outline: 0; }
+.product__buy { display: flex; align-items: center; justify-content: space-between; padding: 0 var(--space-4); margin-top: auto; }
+.product__price { font-size: var(--font-size-20); line-height: var(--font-line-height-24); font-weight: 600; }
+.round-add { display: grid; place-items: center; width: 40px; height: 32px; border-radius: var(--radius-pill); background: var(--ios-light-blue); color: var(--ios-ink); }
+.round-add.is-pop { animation: pop .25s ease-out; }
+@keyframes pop { 40% { transform: scale(1.25); } 100% { transform: scale(1); } }
+
+/* ---------- Cart ---------- */
+.cart {
+  position: absolute; inset: 0; z-index: 25; display: flex; flex-direction: column;
+  padding: var(--space-48) var(--space-16) var(--space-24); background: var(--ios-background);
+  transform: translateX(100%); transition: transform .3s ease-out;
+}
+.cart.is-open { transform: translateX(0); }
+.cart[hidden] { display: none; }
+.cart__head { position: relative; display: flex; align-items: center; justify-content: center; min-height: 48px; margin-top: var(--space-8); }
+.cart__head .round-btn { position: absolute; left: 0; }
+.cart__head h2 { font-size: var(--font-size-16); font-weight: 600; }
+.cart__items { display: flex; flex-direction: column; gap: var(--space-8); margin-top: var(--space-16); overflow-y: auto; flex: 1; }
+.cart__empty { padding: var(--space-48) 0; text-align: center; color: var(--neutral-649); }
+.cart-item { display: flex; gap: var(--space-12); padding: var(--space-16); border-radius: var(--radius-20); background: var(--ios-surface-card); }
+.cart-item img { flex: none; width: 86px; height: 102px; border-radius: var(--radius-16); object-fit: cover; }
+.cart-item__body { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; }
+.cart-item__name { font-size: var(--font-size-24); line-height: var(--font-line-height-28); font-weight: 600; }
+.cart-item__row { display: flex; align-items: center; justify-content: space-between; }
+.cart-item__price { font-size: var(--font-size-20); font-weight: 600; color: var(--ios-green); }
+.stepper { display: inline-flex; align-items: center; gap: var(--space-12); }
+.stepper button { width: 48px; height: 48px; border-radius: var(--radius-16); background: var(--ios-light-blue); color: var(--ios-ink); font-size: 28px; line-height: 1; }
+.stepper span { min-width: 12px; text-align: center; font-size: var(--font-size-12); font-weight: 600; }
+.promo { height: 52px; display: flex; align-items: center; padding: 0 var(--space-16); border-radius: var(--radius-26); background: var(--ios-ink); }
+.summary { margin: var(--space-16) 0 0; padding: var(--space-16); border-radius: var(--radius-20); background: var(--ios-surface-card); }
+.summary div { display: flex; justify-content: space-between; align-items: baseline; }
+.summary dt { font-size: var(--font-size-16); }
+.summary dd { margin: 0; font-size: var(--font-size-20); font-weight: 600; }
+.summary__total { margin-top: var(--space-8); padding-top: var(--space-8); border-top: 1px solid var(--ios-text-primary); }
+.summary__total dd { color: var(--ios-green); }
+.btn-primary:disabled { opacity: .5; }
+
+/* ---------- Profile ---------- */
+.me { display: flex; flex-direction: column; align-items: center; margin-top: var(--space-8); }
+.me__photo { position: relative; width: 120px; height: 120px; }
+.me__photo img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.badge-pro--big { position: absolute; right: -22px; top: -8px; padding: var(--space-4) var(--space-12); background: var(--ios-surface-card); font-size: var(--font-size-20); font-weight: 600; }
+.me__name { margin-top: var(--space-8); font-size: var(--font-size-32); line-height: var(--font-line-height-38); font-weight: 600; }
+.me__meta { display: flex; justify-content: space-between; width: 100%; padding: 0 var(--space-40); margin-top: var(--space-24); font-size: var(--font-size-24); line-height: var(--font-line-height-28); font-weight: 600; }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-8); margin-top: var(--space-24); }
+.tile { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; min-height: 145px; padding: var(--space-12); text-align: left; border-radius: var(--radius-20); background: var(--ios-surface-card); font-size: var(--font-size-20); line-height: var(--font-line-height-24); font-weight: 600; }
+.tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right bottom; pointer-events: none; }
+.tile span { position: relative; z-index: 1; }
+.list-rows { display: flex; flex-direction: column; gap: var(--space-4); margin-top: var(--space-8); }
+.list-row { display: flex; align-items: center; gap: var(--space-12); width: 100%; min-height: 56px; padding: var(--space-8) var(--space-14); text-align: left; border-radius: var(--radius-20); background: var(--ios-surface-card); }
+.list-row__icon { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--neutral-145); }
+.list-row__text { flex: 1; display: flex; flex-direction: column; }
+.list-row__text b { font-size: var(--font-size-16); line-height: var(--font-line-height-20); font-weight: 600; }
+.list-row__text small { font-size: var(--font-size-12); line-height: var(--font-line-height-16); color: var(--neutral-649); }
+.list-row__chev { color: var(--neutral-649); }

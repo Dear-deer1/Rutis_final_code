@@ -44,21 +44,18 @@ b { font-weight: 600; }
 }
 
 /* ---------- Home ---------- */
-.home {
-  height: 100%;
-  overflow-y: auto;
-  padding: var(--space-48) var(--space-16) 120px;
-  scrollbar-width: none;
+/* Every tab is a scrollable screen inside the phone */
+.screen {
+  position: absolute; inset: 0;
+  overflow-y: auto; scrollbar-width: none;
+  padding: var(--space-48) var(--space-16) 140px;
 }
-.home::-webkit-scrollbar { display: none; }
+.screen::-webkit-scrollbar { display: none; }
+.screen[hidden] { display: none; }
 
 .home__top { display: flex; justify-content: space-between; align-items: center; }
 .profile { display: flex; align-items: center; gap: var(--space-8); }
-.profile__avatar {
-  width: 48px; height: 48px; border-radius: 50%;
-  background: var(--ios-accent-orange); color: var(--ios-ink);
-  display: grid; place-items: center; font-weight: 600; font-size: var(--font-size-20);
-}
+.profile__avatar { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
 .profile__name { display: flex; align-items: center; gap: var(--space-8); font-size: var(--font-size-14); font-weight: 500; }
 .profile__city { font-size: var(--font-size-12); font-weight: 500; color: var(--neutral-649); }
 .badge-pro { padding: 0 var(--space-8); border-radius: var(--radius-pill); background: var(--ios-surface-card); font-size: var(--font-size-12); font-weight: 500; }
@@ -84,8 +81,9 @@ b { font-weight: 600; }
   background: var(--ios-surface-card);
 }
 .stat__num { font-size: var(--font-size-32); line-height: var(--font-line-height-38); font-weight: 600; }
-.stat__text { margin-top: var(--space-8); max-width: 120px; font-size: var(--font-size-16); line-height: var(--font-line-height-20); }
-.stat__art { position: absolute; right: 0; bottom: 0; width: 120px; }
+.stat__text { margin-top: var(--space-8); max-width: 150px; font-size: var(--font-size-16); line-height: var(--font-line-height-20); }
+.card-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right bottom; pointer-events: none; }
+.stat > :not(.card-art), .diag__title, .diag__text { position: relative; }
 
 .diag {
   position: relative; overflow: hidden; display: block; width: 100%; min-height: 181px;
@@ -95,7 +93,7 @@ b { font-weight: 600; }
 .diag__title { display: block; font-size: var(--font-size-32); line-height: var(--font-line-height-38); font-weight: 600; }
 .diag__text { display: block; margin-top: var(--space-8); max-width: 217px; font-size: var(--font-size-16); line-height: var(--font-line-height-20); }
 .diag__tag { position: absolute; left: var(--space-16); bottom: var(--space-16); font-size: var(--font-size-12); font-weight: 500; color: var(--neutral-649); }
-.diag__art { position: absolute; right: 0; bottom: 0; width: 140px; }
+
 
 .tasks { margin-top: var(--space-32); }
 .tasks__head { display: flex; align-items: center; gap: var(--space-8); }
@@ -130,7 +128,7 @@ b { font-weight: 600; }
   position: relative; flex: none; width: 48px; height: 48px; border-radius: 50%;
   background: var(--neutral-145);
 }
-.task__icon svg { width: 100%; height: 100%; }
+.task__icon img { position: absolute; left: 0; top: -8px; width: 60px; height: 56px; max-width: none; }
 .task__alert {
   position: absolute; right: -4px; bottom: -4px; width: 16px; height: 16px; border-radius: 50%;
   background: var(--ios-accent-orange); color: var(--ios-ink);
@@ -171,7 +169,7 @@ b { font-weight: 600; }
   font-size: var(--font-size-12); font-weight: 600; color: var(--ios-text-primary);
 }
 .tab--active { background: var(--ios-surface-card); }
-.tab:disabled { opacity: 1; }
+.tab { transition: background-color .15s ease-out; }
 
 /* ---------- Sheet and scrim ---------- */
 .scrim { position: absolute; inset: 0; background: #0009; z-index: 10; }
@@ -189,12 +187,12 @@ b { font-weight: 600; }
 .grabber { width: 36px; height: 5px; margin: 0 auto var(--space-16); border-radius: var(--radius-pill); background: var(--neutral-425); }
 
 .sheet__head { display: flex; align-items: center; gap: var(--space-12); }
-.sheet__icon { flex: none; width: 56px; height: 56px; border-radius: 50%; background: var(--neutral-145); }
-.sheet__icon svg { width: 100%; height: 100%; }
+.sheet__icon { position: relative; flex: none; width: 56px; height: 56px; border-radius: 50%; background: var(--neutral-145); }
+.sheet__icon img { position: absolute; left: -2px; top: -4px; width: 60px; height: 56px; max-width: none; }
 .sheet__title { display: flex; align-items: center; gap: var(--space-8); font-size: var(--font-size-24); line-height: var(--font-line-height-28); font-weight: 600; }
 .sheet__sub { display: flex; align-items: center; gap: var(--space-8); margin-top: var(--space-4); font-size: var(--font-size-16); line-height: var(--font-line-height-20); }
 .mini-avatar { width: 24px; height: 24px; display: inline-block; }
-.mini-avatar svg { width: 100%; height: 100%; }
+
 
 .steps { display: flex; flex-direction: column; gap: var(--space-8); margin-top: var(--space-16); }
 .step {
@@ -211,7 +209,7 @@ b { font-weight: 600; }
 .rows { display: flex; flex-direction: column; gap: var(--space-8); margin-top: var(--space-12); }
 .row { display: flex; align-items: center; gap: var(--space-12); min-height: 72px; padding: var(--space-12); border-radius: var(--radius-20); background: var(--ios-surface-card); }
 .row__avatar { flex: none; width: 48px; height: 48px; }
-.row__avatar svg { width: 100%; height: 100%; }
+
 .row__body { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .row__title { display: flex; align-items: center; font-size: var(--font-size-20); line-height: var(--font-line-height-24); font-weight: 600; }
 .row__sub { font-size: var(--font-size-16); line-height: var(--font-line-height-20); }
@@ -242,7 +240,7 @@ b { font-weight: 600; }
 }
 .reaction.is-open { opacity: 1; }
 .reaction__art { width: 100%; margin-top: var(--space-24); }
-.reaction__art svg { width: 100%; height: auto; display: block; }
+.reaction__art .pose { width: 100%; }
 .reaction__chip {
   margin-top: calc(var(--space-16) * -1); padding: var(--space-16) var(--space-12); border-radius: var(--radius-26);
   background: var(--ios-light-blue); color: var(--ios-ink); font-size: var(--font-size-16); line-height: var(--font-line-height-20);
