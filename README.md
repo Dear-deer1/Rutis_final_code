@@ -66,3 +66,21 @@ A demo panel on the left (on a phone: top right) switches the language (RU / KZ 
 - Design: Figma (Montserrat from Google Fonts).
 - Code written with the help of an AI assistant (Claude by Anthropic), reviewed and run by the team.
 - Icons and illustrations are drawn for this project.
+
+
+## Flows (added after the first version)
+
+Full-screen flows open over the tabs and are built in `js/flow.js` (a screen is a function that returns HTML; buttons use `data-go`, `data-back`, `data-close`, `data-act`).
+
+| File | What is inside |
+|---|---|
+| `js/flow-onboarding.js` | language, splash, 3 photo slides, mascots slide, sign in / sign up / email code, 5-question survey, "profile is ready" |
+| `js/flow-plant.js` | planting (QR, success, instructions, photo for the archive, QR error) and soil sensor (connect, status, error, instructions) |
+| `js/flow-order.js` | product page, checkout (address, contacts, payment), waiting / paid / failed, order history |
+| `js/flow-plant-page.js` | plant page, "Today" photo, 9-step timelapse, photo diagnostics (camera, analysis, result, low confidence, error, saved) |
+
+Demo panel: the checkbox "Next scan / payment fails" makes the next QR scan, sensor connection, payment or analysis fail once, so every error screen can be shown. "Show onboarding" replays the first launch.
+
+Illustrations: `assets/illustrations` (PNG/SVG) and `assets/photos` (JPG), named like the frames on the Figma pages "Export · web assets" and "Export · web assets 2".
+
+Not in the demo (a short message appears): community, calendar, notification and privacy settings, achievements, subscription offer, harvest, inventory, filters in the shop.

@@ -18,7 +18,7 @@ function renderGarden() {
   grid.classList.toggle('plant-grid--list', state.gardenView === 'list');
   grid.innerHTML = plants.map((p) => `
     <li>
-      <button class="plant-card plant-card--${p.id}" type="button" data-demo>
+      <button class="plant-card plant-card--${p.id}" type="button" data-plant="${p.id}">
         ${art(p.file, 'plant-card__art')}
         <span class="plant-card__name">${t(p.name, lang)}</span>
         <span class="plant-card__species">${t(p.species, lang)}</span>
@@ -52,6 +52,11 @@ document.querySelector('#garden-view').addEventListener('click', (e) => {
 });
 
 // "Add plant" leads to the shop, where plants are bought
+document.querySelector('#plant-grid').addEventListener('click', (e) => {
+  const c = e.target.closest('[data-plant]');
+  if (c) flow.open('plant:' + c.dataset.plant);
+});
+
 document.querySelector('#add-plant').addEventListener('click', () => showTab('shop'));
 
 renderers.push(renderGarden);

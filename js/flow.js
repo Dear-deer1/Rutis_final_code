@@ -33,7 +33,7 @@ function draw(still = false) {
   const el = flowEl();
   el.hidden = false;
   el.className = `flow flow--${def.bg || 'dark'}`;
-  el.dataset.screen = sid;
+  el.dataset.screen = sid; el.dataset.arg = arg || '';
   el.style.backgroundImage = '';
   el.innerHTML = `<div class="fs ${def.top ? 'fs--top' : ''} ${still ? 'fs--still' : ''}">${def.html}</div>`;
   // buttons and the back arrow stay on the screen while the content scrolls
