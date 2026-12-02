@@ -93,3 +93,7 @@ Not in the demo (a short message appears): community, calendar, notification and
 ## Android-версия
 
 Папка `android/` — отдельная версия в стиле Material 3 (свой `index.html`, `css/android.css`, `js/app.js`). Общие только данные (`js/data.js`, `js/i18n.js`) и иллюстрации. Есть: главная с задачами, огород, магазин с корзиной и оформлением, страница растения, профиль, заказы, язык, уведомления, подписка, инвентарь, урожай, диагностика. Онбординг, QR-посадка и датчик есть только в iOS-версии.
+
+## Use of AI tools
+
+Claude (Anthropic) was used to help write and test the web code, build the asset export pipeline and draft the brief and the defense slides. Research, the Figma design, product decisions and the choice of flows are the author's work. Other resources: Figma, Google Fonts (ABeeZee, Montserrat, Roboto, Dela Gothic One), GitHub Pages, Playwright (testing).
