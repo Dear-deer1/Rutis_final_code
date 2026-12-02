@@ -24,3 +24,8 @@ table { border-collapse: collapse; border-spacing: 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+
+/* Custom cursor: orange pointer with a leaf; green over clickable things. Hotspot is the tip. */
+html { cursor: url(../assets/cursor.svg) 5 3, auto; }
+a, button, [role=button], [role=switch], [data-go], [data-act], [data-open], [data-a], input[type=checkbox], label { cursor: url(../assets/cursor-pointer.svg) 5 3, pointer; }
+input:not([type=checkbox]), textarea { cursor: text; }
