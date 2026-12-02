@@ -16,8 +16,7 @@ function productCard(p, lang) {
     : `<span class="p-sub">${p.sub ? t(p.sub, lang) : p.subText}</span>`;
   return `
     <li class="product">
-      <img class="product__img" src="${ART_DIR}${p.file}" alt="">
-      <span class="product__name">${t(p.name, lang)}</span>
+      <button class="product__open" type="button" data-product="${p.id}"><img class="product__img" src="${ART_DIR}${p.file}" alt=""><span class="product__name">${t(p.name, lang)}</span></button>
       <span class="product__info">${info}</span>
       <span class="product__buy">
         <span class="product__price">${formatPrice(p.price, lang)}</span>
@@ -55,6 +54,8 @@ $('#shop-filters').addEventListener('click', (e) => {
 });
 
 $('#product-grid').addEventListener('click', (e) => {
+  const open = e.target.closest('[data-product]');
+  if (open) return flow.open('product:' + open.dataset.product);
   const btn = e.target.closest('[data-add]');
   if (!btn) return;
   addToCart(btn.dataset.add, 1);
@@ -128,7 +129,7 @@ function closeCart() {
 $('#open-cart').addEventListener('click', openCart);
 $('#cart').addEventListener('click', (e) => {
   if (e.target.closest('#cart-back')) return closeCart();
-  if (e.target.closest('#cart-checkout')) return showToast('cart.orderDemo');
+  if (e.target.closest('#cart-checkout')) { closeCart(); return flow.open('co-summary'); }
   const step = e.target.closest('[data-step]');
   if (step) addToCart(step.dataset.id, Number(step.dataset.step));
 });

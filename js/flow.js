@@ -27,12 +27,13 @@ const backBtn = (extra = '') => `<button class="f-back ${extra}" type="button" d
 
 function draw() {
   const id = stack[stack.length - 1];
-  const def = SCREENS[id]();
+  const [sid, arg] = id.split(':');
+  const def = SCREENS[sid](arg);
   clearTimeout(timer);
   const el = flowEl();
   el.hidden = false;
   el.className = `flow flow--${def.bg || 'dark'}`;
-  el.dataset.screen = id;
+  el.dataset.screen = sid;
   el.style.backgroundImage = '';
   el.innerHTML = `<div class="fs ${def.top ? 'fs--top' : ''}">${def.html}</div>`;
   // buttons and the back arrow stay on the screen while the content scrolls
