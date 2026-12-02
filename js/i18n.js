@@ -145,6 +145,8 @@ const STRINGS = {
   'common.community': ['Сообщество', 'Қауымдастық', 'Community'],
   'profile.communityText': ['Лента, челленджи, друзья', 'Лента, челленджтер, достар', 'Feed, challenges, friends'],
 
+  'demo.fail': ['Следующий скан / оплата с ошибкой', 'Келесі скан / төлем қатемен', 'Next scan / payment fails'],
+  'toast.planted': ['Растение добавлено в огород', 'Өсімдік бақшаға қосылды', 'Plant added to your garden'],
   'toast.demo': ['Этот раздел не входит в демо', 'Бұл бөлім демоға кірмейді', 'This part is not in the demo'],
 };
 

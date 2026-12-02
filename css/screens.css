@@ -51,7 +51,7 @@
 .round-btn__badge[hidden] { display: none; }
 
 .toast {
-  position: absolute; left: var(--space-24); right: var(--space-24); bottom: 120px; z-index: 60;
+  position: absolute; left: var(--space-24); right: var(--space-24); top: 62px; z-index: 60;
   padding: var(--space-12) var(--space-16); border-radius: var(--radius-20);
   background: var(--ios-light-blue); color: var(--ios-ink); text-align: center;
   font-size: var(--font-size-14); font-weight: 600;

@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/screens.css">
+  <link rel="stylesheet" href="css/flows.css">
 </head>
 <body>
 
@@ -23,6 +24,7 @@
       <button class="demo__btn" data-lang="kz">KZ</button>
       <button class="demo__btn" data-lang="en">EN</button>
     </div>
+    <label class="demo__check"><input type="checkbox" id="demo-fail"> <span data-i18n="demo.fail">Next scan/payment fails</span></label>
     <button class="demo__btn demo__btn--wide" id="reset-demo" data-i18n="demo.reset">Reset</button>
   </aside>
 
@@ -170,7 +172,7 @@
         <button class="tile" type="button" data-demo><span data-i18n="profile.notifications">Уведомления</span><img src="assets/illustrations/profile-tile-notifications.svg" alt=""></button>
       </div>
       <ul class="list-rows">
-        <li><button class="list-row" type="button" data-demo>
+        <li><button class="list-row" type="button" data-sensor-row>
           <span class="list-row__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--ios-accent-orange)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M7.500 7.500a6.400 6.400 0 0 0 0 9M16.500 7.500a6.400 6.400 0 0 1 0 9M4.500 4.500a10.600 10.600 0 0 0 0 15M19.500 4.500a10.600 10.600 0 0 1 0 15"/></svg></span>
           <span class="list-row__text"><b data-i18n="profile.sensor">Датчик</b><small data-i18n="profile.sensorText">Влажность, свет, температура</small></span>
           <svg class="list-row__chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
@@ -210,6 +212,9 @@
     <!-- Cart screen -->
     <section class="cart" id="cart" role="dialog" aria-modal="true" aria-labelledby="cart-title" hidden></section>
 
+    <!-- Full-screen flows: planting, sensor, checkout, onboarding, plant page -->
+    <section class="flow" id="flow" aria-live="polite" hidden></section>
+
     <!-- Reaction screen after a task is done -->
     <section class="reaction" id="reaction" role="dialog" aria-modal="true" aria-labelledby="reaction-title" hidden></section>
 
@@ -225,6 +230,8 @@
   <script src="js/garden.js"></script>
   <script src="js/shop.js"></script>
   <script src="js/profile.js"></script>
+  <script src="js/flow.js"></script>
+  <script src="js/flow-plant.js"></script>
   <script src="js/boot.js"></script>
 </body>
 </html>

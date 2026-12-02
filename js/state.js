@@ -32,6 +32,8 @@ function initialState() {
     gardenView: 'grid',        // grid | list
     shopCat: 'all',            // all | veg | fruit | herb | kit
     cart: {},                  // product id -> quantity
+    sensor: false,             // is the soil sensor connected
+    demoFail: false,           // demo switch: next QR scan / payment / connection fails once
   };
 }
 
