@@ -165,3 +165,75 @@
 .pd-dots { display: flex; gap: 5px; }
 .pd-text { width: 100%; margin-top: 12px; padding-bottom: 110px; font-size: 14px; line-height: 20px; color: var(--ios-text-primary); }
 .product__open { display: flex; flex-direction: column; gap: 8px; text-align: left; width: 100%; }
+
+/* Onboarding, auth, survey */
+.fs--still { animation: none; }
+.f-title--lg { font-size: 30px; line-height: 36px; margin-top: 6px; }
+.f-title--md { font-size: 20px; line-height: 26px; }
+.f-hint { font-size: 11px; color: var(--neutral-649); margin-top: 8px; }
+.onb-lang__art { width: 320px; margin-top: -90px; }
+.lang-rows { display: flex; flex-direction: column; gap: 8px; width: 100%; margin-top: 22px; }
+.lang-row { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 14px 16px; border-radius: 16px; background: var(--ios-surface-card); text-align: left; }
+.lang-row b { display: block; font-size: 17px; }
+.lang-row small { font-size: 11px; color: var(--neutral-649); }
+.lang-row i { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--neutral-649); }
+.lang-row[aria-pressed="true"] i { background: var(--ios-accent-orange) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.500' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E") center / 16px no-repeat; border-color: var(--ios-accent-orange); }
+.fs:has(.onb-logo) { justify-content: flex-start; padding-top: 64px; }
+.onb-logo { font-size: 56px; line-height: 60px; font-weight: 700; letter-spacing: -1px; }
+.onb-hello { margin-top: 4px; font-size: 14px; }
+.pose--group { width: 400px; max-width: none; margin: 26px -2px 0; }
+.fs:has(.sl__photo) { justify-content: flex-end; padding: 0; }
+.sl__photo { position: absolute; inset: 0 0 38% 0; background-size: cover; background-position: center top; }
+.sl__card { position: relative; width: 100%; padding: 34px 16px 190px; border-radius: 28px 28px 0 0; background: var(--ios-background); text-align: center; font-size: 15px; line-height: 20px; }
+.sl__card p { max-width: 280px; margin: 0 auto; }
+.o-dots { display: flex; gap: 6px; justify-content: center; margin-top: 18px; }
+.o-dots i { width: 8px; height: 8px; border-radius: 4px; background: var(--neutral-425); transition: width .2s ease-out, background-color .2s; }
+.o-dots i.is-on { width: 22px; background: var(--ios-light-blue); }
+.fs:has(.onb-s4__art) { justify-content: flex-start; padding-top: 70px; }
+.onb-s4__art { width: 300px; margin: 0 0 60px -20px; }
+.f-skip { position: absolute; right: 24px; top: 58px; z-index: 3; font-size: 13px; font-weight: 600; color: var(--ios-accent-orange); }
+.fs > .f-skip, .flow > .f-skip { z-index: 4; }
+.f-bottom--row { flex-direction: row; }
+.f-bottom--row .f-btn--primary { flex: 1; }
+.f-bottom--row .f-btn--light { width: 112px; }
+.auth { display: flex; flex-direction: column; align-items: center; width: 100%; padding-top: 70px; }
+.auth-logo { width: 243px; }
+.auth .f-title { margin-top: 18px; }
+.auth .f-sub { font-size: 13px; }
+.f-form--auth { margin-top: 18px; }
+.f-input--center { text-align: center; }
+.auth-link { margin-top: 14px; font-size: 14px; font-weight: 600; }
+.auth-or { margin: 26px 0 12px; font-size: 13px; color: var(--neutral-851); }
+.auth-social { display: flex; gap: 20px; }
+.soc { width: 40px; height: 40px; border-radius: 50%; font-weight: 700; font-size: 15px; color: #fff; }
+.soc--vk { background: #0077FF; }
+.soc--ya { background: #FC3F1D; }
+.fs:has(.sv-q), .fs:has(.sv-q2), .fs:has(.sv-q3) { justify-content: center; }
+.sv-slider { width: 100%; margin-top: 40px; }
+.sv-slider input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 36px; border-radius: 18px; background: linear-gradient(to right, var(--ios-accent-orange) var(--p, 0%), var(--ios-surface-card) var(--p, 0%)); outline: 0; cursor: pointer; }
+.sv-slider input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 40px; height: 40px; border-radius: 50%; background: var(--ios-accent-orange); border: 3px solid #f5f5f5; box-shadow: 0 2px 6px rgba(0, 0, 0, .3); }
+.sv-slider input[type=range]::-moz-range-thumb { width: 36px; height: 36px; border-radius: 50%; background: var(--ios-accent-orange); border: 3px solid #f5f5f5; }
+.sv-slider input[type=range]:focus-visible { outline: 2px solid var(--ios-light-blue); outline-offset: 3px; }
+.sv-slider__row { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; font-size: 14px; }
+.sv-step { width: 40px; height: 40px; border-radius: 50%; background: var(--ios-surface-card); font-size: 22px; line-height: 1; }
+.sv-step--light { background: var(--ios-light-blue); color: var(--ios-ink); width: 44px; height: 44px; border-radius: 14px; }
+.sv-plant { width: 250px; margin-top: 30px; }
+.sv-count { display: flex; align-items: center; gap: 22px; margin-top: 24px; font-size: 16px; }
+.sv-side { position: absolute; left: 0; right: 0; top: 130px; display: flex; justify-content: space-between; pointer-events: none; }
+.sv-side img { width: 110px; margin-left: -34px; }
+.sv-side img.is-r { margin: 0 -34px 0 0; transform: scaleX(-1); }
+.dial { position: relative; width: 100%; height: 360px; margin-top: 34px; }
+.dial svg { position: absolute; inset: 0; width: 360px; height: 360px; overflow: visible; }
+.dial__pt { position: absolute; display: flex; align-items: center; gap: 12px; transform: translate(-50%, -50%); white-space: nowrap; }
+.dial__pt i { width: 16px; height: 16px; border-radius: 50%; background: var(--ios-accent-orange); }
+.dial__pt span { position: absolute; left: 28px; font-size: 14px; color: var(--neutral-649); max-width: 130px; white-space: normal; line-height: 18px; }
+.dial__pt.is-on span { color: var(--ios-text-primary); }
+.dial__pt.is-on i { width: 22px; height: 22px; }
+.have { display: flex; width: 100%; margin-top: 30px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.have::-webkit-scrollbar { display: none; }
+.have__card { flex: none; width: 100%; scroll-snap-align: center; padding: 14px; border-radius: 24px; background: var(--ios-surface-card); text-align: center; font-size: 14px; }
+.have__img { display: grid; place-items: center; height: 260px; margin-bottom: 14px; border-radius: 18px; background: #e8f4fb; }
+.have__img img { max-height: 90%; max-width: 80%; }
+.have__img img.is-mascot { width: 150px; }
+.o-dots--have { margin-top: 12px; }
+.sv-plan__art { width: 300px; margin: -60px 0 20px; }

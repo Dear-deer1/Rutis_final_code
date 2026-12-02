@@ -145,8 +145,10 @@ const STRINGS = {
   'common.community': ['Сообщество', 'Қауымдастық', 'Community'],
   'profile.communityText': ['Лента, челленджи, друзья', 'Лента, челленджтер, достар', 'Feed, challenges, friends'],
 
+  'demo.onboarding': ['Показать онбординг', 'Онбордингті көрсету', 'Show onboarding'],
   'demo.fail': ['Следующий скан / оплата с ошибкой', 'Келесі скан / төлем қатемен', 'Next scan / payment fails'],
   'toast.planted': ['Растение добавлено в огород', 'Өсімдік бақшаға қосылды', 'Plant added to your garden'],
+  'toast.welcome': ['С возвращением!', 'Қайта оралуыңызбен!', 'Welcome back!'],
   'toast.demo': ['Этот раздел не входит в демо', 'Бұл бөлім демоға кірмейді', 'This part is not in the demo'],
 };
 

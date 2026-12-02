@@ -25,7 +25,7 @@ const flowEl = () => document.querySelector('#flow');
 /** Back button used in the corner of most screens. */
 const backBtn = (extra = '') => `<button class="f-back ${extra}" type="button" data-back aria-label="${L('Назад', 'Артқа', 'Back')}">${ICONS.back}</button>`;
 
-function draw() {
+function draw(still = false) {
   const id = stack[stack.length - 1];
   const [sid, arg] = id.split(':');
   const def = SCREENS[sid](arg);
@@ -35,7 +35,7 @@ function draw() {
   el.className = `flow flow--${def.bg || 'dark'}`;
   el.dataset.screen = sid;
   el.style.backgroundImage = '';
-  el.innerHTML = `<div class="fs ${def.top ? 'fs--top' : ''}">${def.html}</div>`;
+  el.innerHTML = `<div class="fs ${def.top ? 'fs--top' : ''} ${still ? 'fs--still' : ''}">${def.html}</div>`;
   // buttons and the back arrow stay on the screen while the content scrolls
   el.querySelectorAll('.f-bottom, .f-back').forEach((n) => el.appendChild(n));
   if (def.onShow) def.onShow(el);
@@ -47,6 +47,7 @@ const flow = {
   back() { if (stack.length > 1) { stack.pop(); draw(); } else flow.close(); },
   close() { stack = []; clearTimeout(timer); const el = flowEl(); el.hidden = true; el.innerHTML = ''; },
   after(ms, fn) { clearTimeout(timer); timer = setTimeout(fn, ms); },
+  redraw() { draw(true); },
   isOpen() { return stack.length > 0; },
 };
 

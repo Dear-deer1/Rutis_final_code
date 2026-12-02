@@ -34,6 +34,8 @@ function initialState() {
     cart: {},                  // product id -> quantity
     checkout: { address: null, contact: null, draft: {} },   // data typed in the checkout
     orders: [],                // orders made in the demo
+    onboarded: false,          // onboarding and survey seen
+    survey: { exp: 0, count: 1, freq: 1, has: 0 },
     sensor: false,             // is the soil sensor connected
     demoFail: false,           // demo switch: next QR scan / payment / connection fails once
   };
@@ -72,6 +74,6 @@ function nextTask() {
 
 function resetState() {
   const lang = state.lang;
-  Object.assign(state, initialState(), { lang });
+  Object.assign(state, initialState(), { lang, onboarded: state.onboarded });
   saveState();
 }
