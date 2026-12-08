@@ -193,6 +193,7 @@
 .onb-s4__art { width: 300px; margin: 0 0 60px -20px; }
 .f-skip { position: absolute; right: 24px; top: 58px; z-index: 3; font-size: 13px; font-weight: 600; color: var(--ios-accent-orange); }
 .fs > .f-skip, .flow > .f-skip { z-index: 4; }
+.f-bottom > .f-skip { position: static; align-self: center; height: 40px; padding: 0 16px; font-size: var(--font-size-16); }
 .f-bottom--row { flex-direction: row; }
 .f-bottom--row .f-btn--primary { flex: 1; }
 .f-bottom--row .f-btn--light { width: 112px; }
