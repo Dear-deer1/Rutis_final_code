@@ -62,7 +62,7 @@
 
 /* Instruction steps */
 .flow .steps { display: flex; flex-direction: column; gap: 12px; width: 100%; margin-top: 18px; padding-bottom: 110px; }
-.flow .step { position: relative; flex: none; min-height: 154px; padding: 0 var(--space-16); display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 28px; border-radius: var(--radius-20); background: var(--ios-surface-card); overflow: hidden; }
+.flow .step { position: relative; flex: none; min-height: 138px; padding: 0 var(--space-16); display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 20px; border-radius: var(--radius-20); background: var(--ios-surface-card); overflow: hidden; }
 .flow .step { align-items: flex-start; text-align: left; }
 .flow .step__n { font-size: 20px; font-weight: 600; color: var(--neutral-649); }
 .flow .step__t { max-width: 300px; margin-top: 4px; font-size: var(--font-size-16); line-height: 20px; }
@@ -107,9 +107,11 @@
 .flow--qr .fs--top { padding-top: 205px; }
 .flow--qr .scan { position: absolute; top: 358px; left: 50%; margin: 0 0 0 -150px; width: 300px; height: 290px; }
 .flow--qr .scan__line { left: -22px; right: -22px; }
-.flow .step__t { max-width: 66%; }
-.flow .step__art--sun, .flow .step__art--tom { top: 14px; }
-.flow .step__art--tom { width: 112px; }
+.flow .step__t { max-width: 82%; }
+.flow .step__art--can { width: 150px; right: 0; top: 0; }
+.flow .step__art--tom { width: 120px; right: 0; top: 14px; transform: scaleX(-1); }
+.flow .step__art--sun { top: 14px; right: 22px; width: 72px; height: 72px; }
+.flow .step__art--cap { width: 84px; right: 24px; top: 4px; }
 .flow .step__art--m { width: 84px; right: 18px; }
 .flow .step__art--photo { width: 128px; }
 .toast { bottom: auto; top: 62px; }
